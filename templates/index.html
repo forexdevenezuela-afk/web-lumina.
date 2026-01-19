@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Muebles | Diseño y Confort</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5E3C', /* Tono Madera Roble */
+                        secondary: '#F5F5F0', /* Blanco Hueso */
+                        dark: '#2C2C2C', /* Gris Carbón */
+                        accent: '#D4A373', /* Beige Arena */
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .hero-overlay {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+        }
+    </style>
+</head>
+<body class="bg-secondary text-dark font-sans antialiased">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="text-2xl font-serif font-bold text-primary tracking-wide">LUMINA.</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beneficios" class="hover:text-primary transition">Por qué nosotros</a>
+                    <a href="#catalogo" class="hover:text-primary transition">Colección</a>
+                    <a href="#testimonios" class="hover:text-primary transition">Clientes</a>
+                </div>
+                <a href="#catalogo" class="hidden md:block bg-primary text-white px-6 py-2 rounded-none hover:bg-opacity-90 transition shadow-lg">Ver Catálogo</a>
+                
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-dark focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4">
+            <a href="#beneficios" class="block py-2 hover:text-primary">Por qué nosotros</a>
+            <a href="#catalogo" class="block py-2 hover:text-primary">Colección</a>
+            <a href="#catalogo" class="block py-2 mt-4 text-center bg-primary text-white px-4 py-2">Ver Catálogo</a>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center text-center px-4">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80" alt="Interior moderno" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto text-white mt-16">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">Tu hogar merece contar <span class="italic text-accent">tu historia</span>.</h1>
+            <p class="text-lg md:text-xl mb-10 font-light opacity-90 max-w-2xl mx-auto">Diseño que combina estética moderna con la funcionalidad que tu vida diaria exige.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#catalogo" class="bg-primary hover:bg-[#70482D] text-white px-8 py-4 text-lg transition shadow-xl">Explorar Colección</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="beneficios" class="py-20 bg-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12 mb-20">
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&q=80" alt="Calidad" class="rounded shadow-2xl w-full h-[400px] object-cover">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-accent text-sm font-bold uppercase tracking-widest mb-2">Calidad Innegociable</h3>
+                    <h2 class="font-serif text-4xl font-bold mb-6 text-dark">Materiales que perduran, estilo que trasciende.</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">No vendemos muebles desechables. Seleccionamos maderas nobles y tejidos de alta resistencia pensados para soportar la vida real: mascotas, niños y reuniones familiares, sin perder la elegancia.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary"></i> Maderas certificadas sostenibles.</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary"></i> Textiles anti-manchas de fácil limpieza.</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary"></i> Garantía de 5 años en estructuras.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80" alt="Compra sin Estrés" class="rounded shadow-2xl w-full h-[400px] object-cover">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-accent text-sm font-bold uppercase tracking-widest mb-2">Compra sin Estrés</h3>
+                    <h2 class="font-serif text-4xl font-bold mb-6 text-dark">Del catálogo a tu salón, sin complicaciones.</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">Sabemos que comprar muebles online genera dudas. Por eso hemos simplificado el proceso con envíos asegurados y una política de devolución transparente.</p>
+                    <a href="#" class="text-primary font-bold hover:underline decoration-2 underline-offset-4">Conoce nuestra política de envíos <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold mb-4">Favoritos de la temporada</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Piezas seleccionadas por nuestros interioristas para renovar tu espacio.</p>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden mb-4 rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop" alt="Sillón Velvet" class="w-full h-80 object-cover transform group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold tracking-widest uppercase">Nuevo</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold group-hover:text-primary transition">Sillón Velvet Oxford</h3>
+                <p class="text-gray-500 text-sm mb-2">Sala de estar</p>
+                <p class="text-primary font-bold">$450.00</p>
+            </div>
+            
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden mb-4 rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format&fit=crop" alt="Mesa Comedor" class="w-full h-80 object-cover transform group-hover:scale-105 transition duration-500">
+                </div>
+                <h3 class="font-serif text-xl font-bold group-hover:text-primary transition">Mesa Roble Nórdico</h3>
+                <p class="text-gray-500 text-sm mb-2">Comedor</p>
+                <p class="text-primary font-bold">$890.00</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden mb-4 rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=800&auto=format&fit=crop" alt="Lámpara de pie" class="w-full h-80 object-cover transform group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-accent text-white px-3 py-1 text-xs font-bold tracking-widest uppercase">-20%</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold group-hover:text-primary transition">Lámpara Arco Industrial</h3>
+                <p class="text-gray-500 text-sm mb-2">Iluminación</p>
+                <p class="text-primary font-bold">$120.00 <span class="text-gray-400 line-through text-sm font-normal ml-2">$150.00</span></p>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <button class="border-2 border-dark px-10 py-3 font-bold hover:bg-dark hover:text-white transition duration-300 uppercase tracking-widest text-sm">Ver todo el catálogo</button>
+        </div>
+    </section>
+
+    <section id="testimonios" class="py-20 bg-secondary">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fas fa-quote-left text-4xl text-primary opacity-30 mb-6"></i>
+            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 leading-snug">"Buscaba muebles para mi nuevo apartamento y encontré exactamente lo que necesitaba. La calidad es superior a lo que se ve en fotos."</h2>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente" class="w-full h-full object-cover">
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-dark">Sofía Martínez</p>
+                    <p class="text-sm text-gray-500">Arquitecta de Interiores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="font-serif text-3xl font-bold mb-10 text-center">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded p-4 cursor-pointer hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold">¿Realizan envíos a todo el país?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="hidden mt-3 text-gray-600">Sí, contamos con una red logística nacional. Entregas entre 3 a 7 días hábiles.</div>
+                </div>
+                <div class="border border-gray-200 rounded p-4 cursor-pointer hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold">¿Ofrecen servicio de montaje?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="hidden mt-3 text-gray-600">Para productos voluminosos ofrecemos montaje opcional que puedes seleccionar en el carrito.</div>
+                </div>
+                <div class="border border-gray-200 rounded p-4 cursor-pointer hover:bg-gray-50 transition" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold">¿Puedo personalizar los colores de las telas?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="hidden mt-3 text-gray-600">Sí, muchos de nuestros sofás son personalizables. Contáctanos para ver el catálogo de telas.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <h4 class="font-serif text-2xl font-bold mb-4 text-primary">LUMINA.</h4>
+                <p class="text-gray-400 text-sm">Diseñamos espacios que inspiran. Muebles contemporáneos con alma artesanal.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm text-accent">Enlaces</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#catalogo" class="hover:text-white transition">Catálogo</a></li>
+                    <li><a href="#" class="hover:text-white transition">Sobre Nosotros</a></li>
+                    <li><a href="#" class="hover:text-white transition">Blog de Diseño</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm text-accent">Legal</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Términos y Condiciones</a></li>
+                    <li><a href="#" class="hover:text-white transition">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm text-accent">Contacto</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><i class="fas fa-envelope mr-2"></i> hola@lumina.com</li>
+                    <li><i class="fas fa-phone mr-2"></i> +1 234 567 890</li>
+                </ul>
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2024 Lumina Muebles. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        function toggleFaq(element) {
+            const content = element.querySelector('div.hidden, div.block');
+            const icon = element.querySelector('.fa-chevron-down');
+            if (content.classList.contains('hidden')) {
+                content.classList.replace('hidden', 'block');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.replace('block', 'hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
